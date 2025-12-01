@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Symbiont - Биокомпьютерный интерфейс</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Шрифт Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6610f2;
+            --accent-color: #20c997;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(13, 110, 253, 0.05);
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .tech-diagram {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .app-showcase {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0b5ed7;
+        }
+        
+        .btn-outline-light {
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-brain me-2"></i>Neural Symbiont
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">О проекте</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">Как это работает</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#technology">Технологии</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#application">Приложение</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный баннер -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1>Neural Symbiont</h1>
+                    <h2 class="h4 mb-4">Биокомпьютерный интерфейс для восстановления памяти</h2>
+                    <p class="lead">Проект на стыке нейробиологии, наноробототехники и ИИ, направленный на лечение нейродегенеративных заболеваний и восстановление памяти после травм.</p>
+                    <a href="#about" class="btn btn-outline-light btn-lg me-2">Узнать больше</a>
+                    <a href="#technology" class="btn btn-light btn-lg">Технологии</a>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-brain" style="font-size: 10rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О проекте -->
+    <section class="py-5" id="about">
+        <div class="container">
+            <h2 class="section-title">О проекте</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="lead">Neural Symbiont — это революционный био-гибридный имплантат для пациентов с нейродегенеративными заболеваниями (например, болезнью Альцгеймера) или последствиями инсульта.</p>
+                    <p>В отличие от традиционных нейроинтерфейсов, направленных на "усиление" человека, наша цель — лечение и восстановление утраченных когнитивных функций. Это не просто чип в мозгу — это симбиоз генетически модифицированной живой ткани и машинного интеллекта, работающих как единый лечебный орган.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-heartbeat feature-icon"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Биологический компонент</h5>
+                                    <p>Использование аутологичных стволовых клеток пациента для максимальной совместимости.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-microchip feature-icon"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Технологический компонент</h5>
+                                    <p>ИИ-чип для декодирования и стимуляции нейронной активности.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-bullseye me-2"></i>Цели проекта
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">Лечение болезни Альцгеймера</li>
+                                <li class="list-group-item">Восстановление после инсульта</li>
+                                <li class="list-group-item">Реабилитация при деменции</li>
+                                <li class="list-group-item">Восстановление травматической памяти</li>
+                                <li class="list-group-item">Создание био-гибридного интерфейса</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="py-5 bg-light" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Как это работает</h2>
+            <p class="lead mb-5">Система Neural Symbiont состоит из двух взаимодополняющих компонентов, работающих в симбиозе для восстановления нейронных связей.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h4>Биокомпонент</h4>
+                        <p>В мозг вводятся специально спроектированные «нейроглиальные клетки-киборги»:</p>
+                        <ul class="text-start">
+                            <li>Созданы на основе аутологичных стволовых клеток пациента</li>
+                            <li>Синтезируют и выделяют нейротрофические факторы для поддержки выживания нейронов</li>
+                            <li>Содержат синтетические наноразмерные «антенны» из проводящих белков или углеродных нанотрубок</li>
+                            <li>Считывают и передают электрические сигналы между нейронами</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h4>Технологический компонент</h4>
+                        <p>Внешний/имплантируемый миниатюрный чип с ИИ выполняет:</p>
+                        <ul class="text-start">
+                            <li>Декодирование паттернов активности сохранившихся нейронов в реальном времени</li>
+                            <li>Стимуляцию конкретных синаптических путей через клетки-киборги</li>
+                            <li>Восстановление утраченных нейронных связей</li>
+                            <li>Постепенное переобучение и укрепление воспоминаний как «костыль» для повреждённых областей гиппокампа</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-diagram mt-4">
+                <h5 class="mb-3"><i class="fas fa-project-diagram me-2"></i>Архитектура системы</h5>
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded bg-white">
+                            <i class="fas fa-user-md fa-2x mb-2 text-primary"></i>
+                            <h6>Пациент</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded bg-white">
+                            <i class="fas fa-stethoscope fa-2x mb-2 text-primary"></i>
+                            <h6>Забор клеток</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded bg-white">
+                            <i class="fas fa-dna fa-2x mb-2 text-primary"></i>
+                            <h6>Модификация клеток</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded bg-white">
+                            <i class="fas fa-brain fa-2x mb-2 text-primary"></i>
+                            <h6>Имплантация</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <i class="fas fa-arrow-down fa-2x text-muted"></i>
+                </div>
+                <div class="row text-center mt-3">
+                    <div class="col-md-4 mb-3">
+                        <div class="p-3 border rounded bg-white">
+                            <i class="fas fa-biohazard fa-2x mb-2 text-success"></i>
+                            <h6>Клетки-киборги</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="p-3 border rounded bg-white">
+                            <i class="fas fa-microchip fa-2x mb-2 text-success"></i>
+                            <h6>ИИ-чип</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="p-3 border rounded bg-white">
+                            <i class="fas fa-mobile-alt fa-2x mb-2 text-success"></i>
+                            <h6>Приложение</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Технологии -->
+    <section class="py-5" id="technology">
+        <div class="container">
+            <h2 class="section-title">Технологии на грани науки</h2>
+            <p class="lead mb-5">Neural Symbiont объединяет передовые достижения нескольких научных дисциплин.</p>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-dna me-2"></i>Нейробиология и генная инженерия
+                        </div>
+                        <div class="card-body">
+                            <p>Модификация аутологичных стволовых клеток пациента для создания клеток-киборгов со специальными функциями:</p>
+                            <ul>
+                                <li>Синтез нейротрофических факторов</li>
+                                <li>Экспрессия проводящих белковых структур</li>
+                                <li>Таргетированная интеграция в нейронные сети</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-robot me-2"></i>Наноробототехника
+                        </div>
+                        <div class="card-body">
+                            <p>Создание наноразмерных компонентов для считывания и передачи нейронных сигналов:</p>
+                            <ul>
+                                <li>Углеродные нанотрубки как проводящие "антенны"</li>
+                                <li>Биосовместимые наноматериалы</li>
+                                <li>Наносенсоры для мониторинга нейрохимической среды</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-brain me-2"></i>Искусственный интеллект
+                        </div>
+                        <div class="card-body">
+                            <p>Специализированные нейросети для анализа и стимуляции мозговой активности:</p>
+                            <ul>
+                                <li>Декодирование паттернов нейронной активности</li>
+                                <li>Персонализированные алгоритмы стимуляции</li>
+                                <li>Адаптивное переобучение повреждённых нейронных сетей</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mt-4" role="alert">
+                <h5><i class="fas fa-exclamation-circle me-2"></i>Почему это на грани?</h5>
+                <p class="mb-0">Neural Symbiont — это не просто чип в мозгу. Это симбиоз генетически модифицированной живой ткани и машинного интеллекта, работающих как единый лечебный орган. Такой подход стирает границы между биологическим и технологическим, открывая новые возможности для медицины.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Приложение -->
+    <section class="py-5 bg-light" id="application">
+        <div class="container">
+            <h2 class="section-title">Интерфейс для родственников</h2>
+            <p class="lead mb-4">Простое мобильное приложение позволяет родственникам участвовать в процессе восстановления памяти пациента.</p>
+            
+            <div class="app-showcase">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h4>Функции приложения</h4>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item bg-transparent"><i class="fas fa-voice me-2 text-primary"></i>Загрузка голосовых сообщений</li>
+                            <li class="list-group-item bg-transparent"><i class="fas fa-images me-2 text-primary"></i>Загрузка фотографий из семейного архива</li>
+                            <li class="list-group-item bg-transparent"><i class="fas fa-video me-2 text-primary"></i>Добавление видео с важными моментами</li>
+                            <li class="list-group-item bg-transparent"><i class="fas fa-music me-2 text-primary"></i>Загрузка любимой музыки пациента</li>
+                            <li class="list-group-item bg-transparent"><i class="fas fa-chart-line me-2 text-primary"></i>Мониторинг прогресса восстановления</li>
+                        </ul>
+                        <p>Загруженный контент анализируется ИИ-системой Neural Symbiont для персонализированной стимуляции воспоминаний и укрепления нейронных связей, связанных с личными переживаниями пациента.</p>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <div class="position-relative d-inline-block">
+                            <i class="fas fa-mobile-alt" style="font-size: 12rem; color: var(--primary-color);"></i>
+                            <div class="position-absolute top-50 start-50 translate-middle">
+                                <i class="fas fa-brain" style="font-size: 4rem; color: var(--accent-color);"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-8 mx-auto text-center">
+                    <h4>Готовы узнать больше?</h4>
+                    <p class="mb-4">Проект Neural Symbiont находится в активной стадии разработки. Мы ищем партнёров из научного сообщества и инвесторов для клинических испытаний.</p>
+                    <a href="#" class="btn btn-primary btn-lg me-3"><i class="fas fa-envelope me-2"></i>Связаться с нами</a>
+                    <a href="#" class="btn btn-outline-primary btn-lg"><i class="fas fa-file-pdf me-2"></i>Скачать презентацию</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4><i class="fas fa-brain me-2"></i>Neural Symbiont</h4>
+                    <p>Биокомпьютерный интерфейс для восстановления памяти. Проект на стыке нейробиологии, наноробототехники и ИИ.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Контакты</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> contact@neural-symbiont.org</li>
+                        <li><i class="fas fa-phone me-2"></i> +7 (XXX) XXX-XX-XX</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Москва, Научный центр неврологии</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home"><i class="fas fa-chevron-right me-1"></i> Главная</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right me-1"></i> О проекте</a></li>
+                        <li><a href="#how-it-works"><i class="fas fa-chevron-right me-1"></i> Как это работает</a></li>
+                        <li><a href="#technology"><i class="fas fa-chevron-right me-1"></i> Технологии</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-0 mb-4" style="border-color: #495057;">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 Neural Symbiont Project. Все права защищены.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>Концептуальный проект. Не предназначен для медицинского использования.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Плавная прокрутка -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Обновление активного пункта меню при прокрутке
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let currentSectionId = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if(window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSectionId = '#' + section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === currentSectionId) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
